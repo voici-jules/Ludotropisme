@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ludotropisme">
+  <title>Ludotropisme</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="app-layout">
+    <!-- PARTIE GAUCHE : 3 sections SectionTitle -->
+    <aside class="sidebar-left">
+      <!-- Contexte -->
+      <section class="section-title" id="section-contexte">
+        <h2 class="sectionTitle fontLight">1// Contexte</h2>
+        <div class="section-content">
+          <!-- Texte du contexte -->
+          <p id="sidebar-contexte" class="sectionText fontLight"></p>
+        </div>
+      </section>
+      <!-- Problématique -->
+      <section class="section-title" id="section-problematique">
+        <h2 class="sectionTitle fontLight">2// Situation</h2>
+        <div class="section-content">
+          <!-- Texte de la problématique -->
+          <p id="sidebar-problematique" class="sectionTextBold fontLight"></p>
+        </div>
+      </section>
+      <!-- Options d'évolutions -->
+      <section class="section-title" id="section-choix">
+        <h2 class="sectionTitle fontLight">3// Paramétrage</h2>
+        <div class="section-content">
+          <!-- Liste des différents choix -->
+          <div id="sidebar-choix" class="choices-container choiceList"></div>
+          <!-- Bouton d'évolution -->
+          <button id="btn-evoluer-sidebar" class="choiceConfirm" disabled>
+            <img src="./img/Icons/evolveDeepBlue.svg" alt="" class="icon">
+            <p class="choiceText">Choisir cette évolution</p>
+          </button>
+        </div>
+      </section>
+    </aside>
+    <!-- PARTIE DROITE : représentation de la créature -->
+    <section class="main-area rightPart">
+      <!-- Encart en haut à gauche (doit rester à cet emplacement) -->
+      <div class="top-left-panel timeSection" id="top-left-panel">
+        <div class="panel-content">
+          <!-- Nom de la période temporelle -->
+          <span class="periode-label dateName" id="periode-label">Période</span>
+          <!-- Dates de la période temporelle -->
+          <h2 class="creature-name datePeriod" id="creature-name">Nom créature</h2>
+        </div>
+      </div>
+      <!-- Boutons d'actions au mileu à gauche (doit rester à cet emplacement) -->
+       <div class="mid-center-group">
+          <button class="secondary-action-button toggle-sidebar" id="btn-toggle-sidebar" title="Masquer/Afficher le panneau latéral">
+            <img src=".//img/Icons/zoomAcidYellow.svg" alt="" class="icon">
+            <p class="sectionText fontLight">Plein écran</p>
+          </button>
+          <button class="secondary-action-button" id="btn-overlay-restart" title="Redémarrer la partie">
+            <img src=".//img/Icons/restartAcidYellow.svg" alt="" class="icon">
+            <p class="sectionText fontLight">Redémarrer</p>
+          </button>
+          <button class="secondary-action-button" id="btn-overlay-tutorial" title="Ouvrir le tutoriel">
+            <img src=".//img/Icons/questionAcidYellow.svg" alt="" class="icon">
+            <p class="sectionText fontLight">Tutoriel</p>
+          </button>
+       </div>
+      <!-- Image de la créature -->
+      <div class="creature-area" id="creature-circle">
+        <img id="creature-image" src="" alt="Créature" class="creature-img fill">
+      </div>
+    </section>
+  </main>
+
+  <!-- Overlay pour redémarrer la partie -->
+  <div class="overlay" id="overlay-restart" hidden>
+    <div class="overlay-content">
+      <h3 class="popUpSectionTitle fontLight">Redémarrer la partie ?</h3>
+      <p class="popUpSectionTextBold fontLight">Recommencer une partie vous replace au début de l’arbre d’évolution.</p>
+      <p class="popUpSectionTextBold fontLight">Êtes-vous sûr de vouloir recommencer ?</p>
+      <div class="overlaySectionButton">
+        <button class="overlayButton" id="btn-annuler-restart" type="button">
+          <img src=".//img/Icons/closeDeepBlue.svg" alt="" class="iconPopUp">
+          <p class="choiceText fontDark">Annuler</p>
+        </button>
+        <button class="overlayButton" id="btn-confirmer-restart" type="button">
+          <img src=".//img/Icons/restartDeepBlue.svg" alt="" class="iconPopUp">
+          <p class="choiceText fontDark">Recommencer la partie</p>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Overlay pour le tutoriel -->
+  <div class="overlay" id="overlay-tutorial" hidden>
+    <div class="overlay-content">
+      <div class="overlay-tuto">
+        <h3 class="popUpSectionTitle fontLight">Principe de base</h3>
+        <p class="popUpSectionText fontLight">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+      <div>
+        <h3 class="popUpSectionTitle fontLight">Comment jouer</h3>
+        <p class="popUpSectionText fontLight">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+      <div class="overlaySectionButton">
+        <button class="overlayButton" id="btn-fermer-tutorial" type="button">
+          <img src=".//img/Icons/closeDeepBlue.svg" alt="" class="iconPopUp">
+          <p class="choiceText fontDark">Fermer</p>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/ui/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turing Patterns — Gray-Scott</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scrollbar-width: none; -ms-overflow-style: none; }
+    html::-webkit-scrollbar { display: none; }
+
+    :root {
+      --bg: #000;
+      --fg: #fff;
+      --muted: #888;
+      --border: #fff;
+      --accent: #fff;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 300;
+      font-size: clamp(12px, 1.2vw, 16px);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      cursor: crosshair;
+    }
+
+    header {
+      padding: clamp(1rem, 3vh, 2rem) clamp(1rem, 4vw, 3rem);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    h1 {
+      font-weight: 300;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      letter-spacing: 0.05em;
+      text-transform: lowercase;
+    }
+
+    .controls {
+      display: flex;
+      gap: clamp(1rem, 3vw, 2rem);
+      flex-wrap: wrap;
+      padding: clamp(1rem, 2vh, 1.5rem) clamp(1rem, 4vw, 3rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 120px;
+    }
+
+    label {
+      font-size: clamp(10px, 0.9vw, 12px);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 300;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .value {
+      color: var(--fg);
+      font-family: inherit;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-width: 120px;
+      accent-color: var(--fg);
+      background: transparent;
+      cursor: crosshair;
+    }
+
+    .presets {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding: clamp(0.5rem, 1.5vh, 1rem) clamp(1rem, 4vw, 3rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    button.preset {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--fg);
+      padding: 0.35rem 0.75rem;
+      font-family: inherit;
+      font-size: clamp(10px, 0.9vw, 12px);
+      font-weight: 300;
+      text-transform: lowercase;
+      letter-spacing: 0.03em;
+      cursor: crosshair;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    button.preset:hover,
+    button.preset.active {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(1rem, 3vh, 2rem) clamp(1rem, 4vw, 3rem);
+      width: 100%;
+    }
+
+    .canvas-wrapper {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      position: relative;
+      max-width: 100%;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+    }
+
+    .stats {
+      display: flex;
+      gap: clamp(1rem, 3vw, 3rem);
+      padding: clamp(0.75rem, 2vh, 1.5rem) 0;
+      font-family: inherit;
+      font-size: clamp(10px, 0.9vw, 12px);
+      color: var(--muted);
+      font-weight: 300;
+      border-top: 1px solid var(--border);
+      width: 100%;
+      max-width: 800px;
+      justify-content: center;
+    }
+
+    .stat {
+      color: var(--fg);
+      font-weight: 500;
+    }
+
+    .info {
+      font-size: clamp(10px, 0.9vw, 12px);
+      color: var(--muted);
+      text-align: center;
+      max-width: 800px;
+      padding: 0 clamp(1rem, 4vw, 3rem) clamp(1rem, 3vh, 2rem);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    footer {
+      padding: clamp(1rem, 2vh, 1.5rem) clamp(1rem, 4vw, 3rem);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: clamp(10px, 0.9vw, 12px);
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    a {
+      color: var(--fg);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    a:hover {
+      color: var(--muted);
+      font-style: italic;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    @media (max-width: 768px) {
+      header, footer { flex-direction: column; align-items: flex-start; }
+      .controls { flex-direction: column; gap: 1rem; }
+      .control-group { min-width: 100%; }
+      .presets { justify-content: flex-start; }
+      .stats { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Turing Patterns — Gray-Scott Reaction-Diffusion</h1>
+    <nav style="display:flex;gap:1rem;font-size:clamp(10px,0.9vw,12px);">
+      <a href="https://github.com/voici-jules" target="_blank" rel="noopener">github</a>
+    </nav>
+  </header>
+
+  <div class="controls">
+    <div class="control-group">
+      <label>Feed Rate (f) <span class="value" id="v-f">0.055</span></label>
+      <input type="range" id="f" min="0.01" max="0.1" step="0.001" value="0.055">
+    </div>
+    <div class="control-group">
+      <label>Kill Rate (k) <span class="value" id="v-k">0.062</span></label>
+      <input type="range" id="k" min="0.04" max="0.08" step="0.001" value="0.062">
+    </div>
+    <div class="control-group">
+      <label>Diffusion U <span class="value" id="v-du">0.16</span></label>
+      <input type="range" id="du" min="0.05" max="0.3" step="0.01" value="0.16">
+    </div>
+    <div class="control-group">
+      <label>Diffusion V <span class="value" id="v-dv">0.08</span></label>
+      <input type="range" id="dv" min="0.01" max="0.2" step="0.01" value="0.08">
+    </div>
+    <div class="control-group">
+      <label>Brush <span class="value" id="v-brush">3</span></label>
+      <input type="range" id="brush" min="1" max="10" step="1" value="3">
+    </div>
+    <div class="control-group">
+      <label>Speed <span class="value" id="v-speed">12</span></label>
+      <input type="range" id="speed" min="1" max="30" step="1" value="12">
+    </div>
+  </div>
+
+  <div class="presets" role="group" aria-label="Pattern presets">
+    <button class="preset active" data-f="0.055" data-k="0.062" data-du="0.16" data-dv="0.08" title="Coral">coral</button>
+    <button class="preset" data-f="0.022" data-k="0.051" data-du="0.16" data-dv="0.08" title="Mitosis">mitosis</button>
+    <button class="preset" data-f="0.0367" data-k="0.0649" data-du="0.16" data-dv="0.08" title="Worms">worms</button>
+    <button class="preset" data-f="0.046" data-k="0.063" data-du="0.16" data-dv="0.08" title="Zebra">zebra</button>
+    <button class="preset" data-f="0.014" data-k="0.054" data-du="0.16" data-dv="0.08" title="Chaos">chaos</button>
+    <button class="preset" data-f="0.026" data-k="0.051" data-du="0.16" data-dv="0.08" title="Fingers">fingers</button>
+    <button class="preset" data-f="0.018" data-k="0.050" data-du="0.16" data-dv="0.08" title="Spots">spots</button>
+    <button class="preset" data-f="0.062" data-k="0.0609" data-du="0.16" data-dv="0.08" title="Labyrinth">labyrinth</button>
+    <button class="preset" data-f="0.028" data-k="0.055" data-du="0.16" data-dv="0.08" title="Maze">maze</button>
+  </div>
+
+  <main>
+    <div class="canvas-wrapper">
+      <canvas id="canvas" width="800" height="600" aria-label="Turing pattern simulation"></canvas>
+    </div>
+
+    <div class="stats" aria-live="polite">
+      <span>Frame: <span id="frame" class="stat">0</span></span>
+      <span>FPS: <span id="fps" class="stat">0</span></span>
+      <span>Active: <span id="active" class="stat">0</span></span>
+    </div>
+
+    <p class="info">
+      Gray-Scott model: ∂u/∂t = Du∇²u − uv² + f(1−u)  |  ∂v/∂t = Dv∇²v + uv² − (f+k)v
+      <br>Click/drag to inject V. Presets = Pearson (1993) parameter regimes.
+    </p>
+  </main>
+
+  <footer>
+    <span>Gray-Scott reaction-diffusion simulation</span>
+    <nav style="display:flex;gap:1rem;">
+      <a href="#" id="reset-link">reset</a>
+    </nav>
+  </footer>
+
+  <script type="module">
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+
+    const W = 800, H = 600;
+    const GRID_W = W, GRID_H = H;
+
+    let u = new Float32Array(GRID_W * GRID_H);
+    let v = new Float32Array(GRID_W * GRID_H);
+    let uNext = new Float32Array(GRID_W * GRID_H);
+    let vNext = new Float32Array(GRID_W * GRID_H);
+
+    let params = { f: 0.055, k: 0.062, Du: 0.16, Dv: 0.08, dt: 1.0 };
+    let brushSize = 3;
+    let stepsPerFrame = 12;
+    let running = true;
+    let frameCount = 0;
+    let lastTime = performance.now();
+    let fps = 0;
+
+    // Minimal grayscale palette (white = high V)
+    const palette = new Uint8ClampedArray(256 * 4);
+    for (let i = 0; i < 256; i++) {
+      const val = Math.min(255, Math.floor(i * 1.2)); // slight contrast boost
+      palette[i*4] = val;
+      palette[i*4+1] = val;
+      palette[i*4+2] = val;
+      palette[i*4+3] = 255;
+    }
+
+    const imgData = ctx.createImageData(GRID_W, GRID_H);
+    const pixels = imgData.data;
+
+    function idx(x, y) { return y * GRID_W + x; }
+    function wrapX(x) { return (x + GRID_W) % GRID_W; }
+    function wrapY(y) { return (y + GRID_H) % GRID_H; }
+
+    function laplacianU(x, y) {
+      const i = idx(x, y);
+      return u[idx(wrapX(x-1), y)] + u[idx(wrapX(x+1), y)]
+           + u[idx(x, wrapY(y-1))] + u[idx(x, wrapY(y+1))]
+           - 4 * u[i];
+    }
+    function laplacianV(x, y) {
+      const i = idx(x, y);
+      return v[idx(wrapX(x-1), y)] + v[idx(wrapX(x+1), y)]
+           + v[idx(x, wrapY(y-1))] + v[idx(x, wrapY(y+1))]
+           - 4 * v[i];
+    }
+
+    function step() {
+      const { f, k, Du, Dv, dt } = params;
+      const fk = f + k;
+      for (let y = 0; y < GRID_H; y++) {
+        const yW = y * GRID_W;
+        for (let x = 0; x < GRID_W; x++) {
+          const i = yW + x;
+          const uVal = u[i], vVal = v[i];
+          const uvv = uVal * vVal * vVal;
+          const Lu = laplacianU(x, y);
+          const Lv = laplacianV(x, y);
+          uNext[i] = uVal + dt * (Du * Lu - uvv + f * (1 - uVal));
+          vNext[i] = vVal + dt * (Dv * Lv + uvv - fk * vVal);
+        }
+      }
+      [u, uNext] = [uNext, u];
+      [v, vNext] = [vNext, v];
+    }
+
+    function render() {
+      let active = 0;
+      for (let i = 0, p = 0; i < GRID_W * GRID_H; i++, p += 4) {
+        const val = v[i];
+        const clamped = val < 0 ? 0 : val > 1 ? 255 : Math.floor(val * 255);
+        if (val > 0.15) active++;
+        pixels[p] = palette[clamped * 4];
+        pixels[p+1] = palette[clamped * 4 + 1];
+        pixels[p+2] = palette[clamped * 4 + 2];
+        pixels[p+3] = 255;
+      }
+      ctx.putImageData(imgData, 0, 0);
+      return active;
+    }
+
+    function reset() {
+      u.fill(1.0);
+      v.fill(0.0);
+      const cx = GRID_W >> 1, cy = GRID_H >> 1;
+      const r = 20;
+      for (let y = -r; y <= r; y++) {
+        for (let x = -r; x <= r; x++) {
+          if (x*x + y*y <= r*r) {
+            const xx = wrapX(cx + x), yy = wrapY(cy + y);
+            v[idx(xx, yy)] = Math.random() * 0.5 + 0.25;
+            u[idx(xx, yy)] = 0.5;
+          }
+        }
+      }
+      frameCount = 0;
+    }
+
+    function injectV(mx, my) {
+      const r = brushSize;
+      const r2 = r * r;
+      for (let dy = -r; dy <= r; dy++) {
+        for (let dx = -r; dx <= r; dx++) {
+          if (dx*dx + dy*dy <= r2) {
+            const x = wrapX(mx + dx), y = wrapY(my + dy);
+            v[idx(x, y)] = Math.min(1.0, v[idx(x, y)] + 0.3);
+            u[idx(x, y)] = Math.max(0.0, u[idx(x, y)] - 0.1);
+          }
+        }
+      }
+    }
+
+    // Mouse
+    let mouseDown = false;
+    canvas.addEventListener('mousedown', e => { mouseDown = true; injectV(e.offsetX, e.offsetY); });
+    canvas.addEventListener('mousemove', e => { if (mouseDown) injectV(e.offsetX, e.offsetY); });
+    canvas.addEventListener('mouseup', () => { mouseDown = false; });
+    canvas.addEventListener('mouseleave', () => { mouseDown = false; });
+    canvas.addEventListener('touchstart', e => { e.preventDefault(); const t = e.touches[0]; const r = canvas.getBoundingClientRect(); injectV(t.clientX - r.left, t.clientY - r.top); }, { passive: false });
+    canvas.addEventListener('touchmove', e => { e.preventDefault(); const t = e.touches[0]; const r = canvas.getBoundingClientRect(); injectV(t.clientX - r.left, t.clientY - r.top); }, { passive: false });
+
+    // Controls
+    const els = { f: document.getElementById('f'), k: document.getElementById('k'), du: document.getElementById('du'), dv: document.getElementById('dv'), brush: document.getElementById('brush'), speed: document.getElementById('speed') };
+    const valEls = { f: document.getElementById('v-f'), k: document.getElementById('v-k'), du: document.getElementById('v-du'), dv: document.getElementById('v-dv'), brush: document.getElementById('v-brush'), speed: document.getElementById('v-speed') };
+
+    Object.keys(els).forEach(key => {
+      els[key].addEventListener('input', e => {
+        const v = parseFloat(e.target.value);
+        if (key === 'brush') { brushSize = v; valEls[key].textContent = v; }
+        else if (key === 'speed') { stepsPerFrame = v; valEls[key].textContent = v; }
+        else { params[key] = v; valEls[key].textContent = v.toFixed(key === 'f' || key === 'k' ? 3 : 2); }
+        document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
+      });
+    });
+
+    // Presets
+    document.querySelectorAll('.preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        params.f = parseFloat(btn.dataset.f);
+        params.k = parseFloat(btn.dataset.k);
+        params.Du = parseFloat(btn.dataset.du);
+        params.Dv = parseFloat(btn.dataset.dv);
+        els.f.value = params.f; valEls.f.textContent = params.f.toFixed(3);
+        els.k.value = params.k; valEls.k.textContent = params.k.toFixed(3);
+        els.du.value = params.Du; valEls.du.textContent = params.Du.toFixed(2);
+        els.dv.value = params.Dv; valEls.dv.textContent = params.Dv.toFixed(2);
+        reset();
+      });
+    });
+
+    // Reset link
+    document.getElementById('reset-link').addEventListener('click', e => { e.preventDefault(); reset(); });
+
+    // Loop
+    function loop(now) {
+      if (running) {
+        for (let i = 0; i < stepsPerFrame; i++) step();
+        const active = render();
+        frameCount++;
+        if (now - lastTime >= 1000) {
+          fps = Math.round(frameCount * 1000 / (now - lastTime));
+          lastTime = now;
+          frameCount = 0;
+        }
+        document.getElementById('fps').textContent = fps;
+        document.getElementById('active').textContent = active;
+      }
+      requestAnimationFrame(loop);
+    }
+
+    reset();
+
+    // Pre-advance simulation (run N steps before first render)
+    const PRE_STEPS = 3000;
+    for (let i = 0; i < PRE_STEPS; i++) step();
+    render();
+
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
