@@ -10,9 +10,10 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin: 4vh 4vw 4vh 4vw;
+    margin: 5vh 4vw 5vh 4vw;
     padding: 0 0 0 0;
     width: 92vw;
+    height: 90vh;
     gap: 6vh;
 }
 
