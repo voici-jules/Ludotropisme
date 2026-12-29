@@ -268,9 +268,11 @@ function afficherStats() {
 }
 
 function afficherCreature(creature) {
-  // Mettre à jour l'encart top-center
+  // Mettre à jour l'encart top-left
+  const creatureName = document.getElementById('creature-name');
   const periodeLabel = document.getElementById('periode-label');
   const datePeriodLabel = document.getElementById('date-period-label');
+  if (creatureName) creatureName.textContent = creature.nom;
   if (periodeLabel) periodeLabel.textContent = creature.periodeNom;
   if (datePeriodLabel) datePeriodLabel.textContent = creature.periodeDate;
 
@@ -396,9 +398,11 @@ function afficherCreature(creature) {
 }
 
 function afficherEchec(texteEchec, creature) {
-  // Mettre à jour l'encart top-center
+  // Mettre à jour l'encart top-left
+  const creatureName = document.getElementById('creature-name');
   const periodeLabel = document.getElementById('periode-label');
   const datePeriodLabel = document.getElementById('date-period-label');
+  if (creatureName) creatureName.textContent = creature.nom;
   if (periodeLabel) periodeLabel.textContent = creature.periodeNom;
   if (datePeriodLabel) datePeriodLabel.textContent = creature.periodeDate;
 
@@ -481,12 +485,13 @@ function mettreAJourBoutonEvoluer() {
 export async function initialiser() {
   const result = await demarrer();
   if (result.statut === 'erreur_chargement') {
+    const creatureName = document.getElementById('creature-name');
     const datePeriodLabel = document.getElementById('date-period-label');
     const contexteText = document.getElementById('contexte-text');
     const sidebarContexte = document.getElementById('sidebar-contexte');
     const btnEvoluerSidebar = document.getElementById('btn-evoluer-sidebar');
 
-    if (datePeriodLabel) datePeriodLabel.textContent = 'Erreur';
+    if (creatureName) creatureName.textContent = 'Erreur';
     if (contexteText) contexteText.textContent = 'Erreur de chargement des données du jeu.';
     if (sidebarContexte) sidebarContexte.textContent = 'Erreur de chargement des données du jeu.';
     document.querySelectorAll('.floating-panel').forEach(p => p.style.display = 'none');
