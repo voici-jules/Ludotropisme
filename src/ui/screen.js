@@ -270,9 +270,9 @@ function afficherStats() {
 function afficherCreature(creature) {
   // Mettre à jour l'encart top-center
   const periodeLabel = document.getElementById('periode-label');
-  const creatureName = document.getElementById('creature-name');
+  const datePeriodLabel = document.getElementById('date-period-label');
   if (periodeLabel) periodeLabel.textContent = creature.periodeNom;
-  if (creatureName) creatureName.textContent = creature.periodeDate;
+  if (datePeriodLabel) datePeriodLabel.textContent = creature.periodeDate;
 
   // Image dans le cercle
   const img = document.getElementById('creature-image');
@@ -398,9 +398,9 @@ function afficherCreature(creature) {
 function afficherEchec(texteEchec, creature) {
   // Mettre à jour l'encart top-center
   const periodeLabel = document.getElementById('periode-label');
-  const creatureName = document.getElementById('creature-name');
+  const datePeriodLabel = document.getElementById('date-period-label');
   if (periodeLabel) periodeLabel.textContent = creature.periodeNom;
-  if (creatureName) creatureName.textContent = creature.periodeDate;
+  if (datePeriodLabel) datePeriodLabel.textContent = creature.periodeDate;
 
   // Image dans le cercle
   const img = document.getElementById('creature-image');
@@ -481,12 +481,12 @@ function mettreAJourBoutonEvoluer() {
 export async function initialiser() {
   const result = await demarrer();
   if (result.statut === 'erreur_chargement') {
-    const creatureName = document.getElementById('creature-name');
+    const datePeriodLabel = document.getElementById('date-period-label');
     const contexteText = document.getElementById('contexte-text');
     const sidebarContexte = document.getElementById('sidebar-contexte');
     const btnEvoluerSidebar = document.getElementById('btn-evoluer-sidebar');
 
-    if (creatureName) creatureName.textContent = 'Erreur';
+    if (datePeriodLabel) datePeriodLabel.textContent = 'Erreur';
     if (contexteText) contexteText.textContent = 'Erreur de chargement des données du jeu.';
     if (sidebarContexte) sidebarContexte.textContent = 'Erreur de chargement des données du jeu.';
     document.querySelectorAll('.floating-panel').forEach(p => p.style.display = 'none');
