@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initialiser();
 });
 
+/* Effets et autre hors gameplay */
 /* Bruit de vitre au clique de l'utilisateur */
 const sons = [
     new Audio("./audio/GlassTap1.mp3"),
