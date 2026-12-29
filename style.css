@@ -285,7 +285,7 @@ button {
 }
 .periode-label.dateName { color: var(--dullWhite);
 }
-.creature-name.datePeriod { color: var(--dullWhite);
+.date-period-label.datePeriod { color: var(--dullWhite);
 }
 
 /* Encart au milieu à gauche - DOIT RESTER À CET EMPLACEMENT */
