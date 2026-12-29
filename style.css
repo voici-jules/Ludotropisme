@@ -271,17 +271,20 @@ button {
   top: 5%;
   display: flex;
   flex-direction: column;
-  background-color: var(--dullGrey);
-  /*border: solid 1px var(--acidYellow);*/
-  padding: 1.5vh 1vw 1.5vh 1vw;
-  gap: 0.8vh;
   z-index: 20;
   box-shadow: 2px 6px 10px var(--deepBlue);
+}
+.panel-creature-name {
+  background-color: var(--acidYellow);
+  padding: 0.5vh 1vw 0.5vh 1vw;
+  color: var(--deepBlue);
 }
 .top-left-panel .panel-content {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  background-color: var(--dullGrey);
+  padding: 1.5vh 1vw 1.5vh 1vw;
 }
 .periode-label.dateName { color: var(--dullWhite);
 }
